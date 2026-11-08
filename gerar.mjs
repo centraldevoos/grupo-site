@@ -27,7 +27,10 @@ const CLARITY = "yjvtya7ic9";
 // Split pausado em 05/11 22h27 (o braço Tintim recebia fluxo + diagnóstico) e
 // RELIGADO na mesma noite, depois de o dono corrigir o envio duplo.
 // SPLIT_LIGADO = false manda todo mundo direto ao Sendflow.
-const SPLIT_LIGADO = true;
+// ENCERRADO em 08/11/2026 16h (decisão do Pedro, pelo chat do SaaS): de 05/11 22h50 a 08/11,
+// Sendflow: 565 de 680 cliques entraram no grupo (83%); Tintim: 441 de 683 (65%). Receita por
+// clique igual (R$ 2,08 x R$ 2,04). Quem ficou com cdv_split1=tintim também vai ao Sendflow.
+const SPLIT_LIGADO = false;
 const TINTIM = "https://tintim.link/whatsapp/5e1595d4-a3db-4084-848f-87f553f347ab/";
 const PAGINAS = [
   { caminho: "grupo", canal: "bio-insta", pasta: ".", tintim: TINTIM + "f58aa109-d2a8-4f41-9822-37de0a35c04c" }, // split bio insta
