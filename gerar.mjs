@@ -38,6 +38,7 @@ const PAGINAS = [
   { caminho: "facebook", canal: "facebook", tintim: TINTIM + "d536c0c1-f3f9-4a69-9fc4-1226ba25fb08" }, // split facebook
   { caminho: "story", canal: "stories-insta", tintim: TINTIM + "bb22dabe-bc5b-475d-beaf-8856768a39e5" }, // split stories insta
   { caminho: "youtube", canal: "youtube", tintim: TINTIM + "4f1c48ea-53ea-480c-84c4-06ccfbfc751a" }, // split youtube
+  { caminho: "grupo/live", canal: "live-insta", pasta: "live" }, // live do Instagram (12/11/2026): fica em /grupo/live/, sem mudar o Worker
   { caminho: "direct", canal: "direct-insta", tintim: TINTIM + "269496a8-6213-4468-887e-9981bfb5fe7d" }, // split direct insta site
 ];
 
