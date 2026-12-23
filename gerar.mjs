@@ -65,13 +65,50 @@ window.addEventListener("load",function(){setTimeout(function(){(function(c,l,a,
 </script>`;
 }
 
+// DENTRO DO TIKTOK (23/12/2026): o navegador do TikTok barra o sndflw.com e a troca para o app do WhatsApp.
+// Testado no celular: no iPhone, TOCAR não abre, mas SEGURAR o dedo no link abre; no Android só COPIAR funciona.
+// O link é o nosso /entrar/tiktok: conta o clique na hora em que a pessoa abre e manda ao Sendflow, que escolhe
+// o grupo. Por isso o botão perde o data-entrar (sem aviso de clique repetido). Fora do TikTok nada muda.
+const ENTRADA_TIKTOK = "https://marketing.centraldevoos.com/entrar/tiktok";
+function dentroDoTikTok() {
+  return `<style>
+.hero__copy .tk-como { color: var(--text); font-size: 17px; margin-top: 14px; }
+.tk-como b { color: var(--gold); }
+.tk-como ol { list-style-position: inside; margin-top: 6px; }
+.tk-copia { font: inherit; font-weight: 800; min-height: 52px; width: 100%; max-width: 340px; margin-top: 16px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--gold); background: rgba(5, 7, 11, .55); color: var(--gold-claro); cursor: pointer; }
+.tk-link { display: block; margin-top: 8px; word-break: break-all; -webkit-user-select: all; user-select: all; }
+button.btn { border: 0; font-family: inherit; cursor: pointer; }
+</style>
+<script>
+(function(){var ua=navigator.userAgent;if(!/musical_ly|bytedance|trill|tiktok|aweme/i.test(ua))return;
+var L=${JSON.stringify(ENTRADA_TIKTOK)},ios=/iPhone|iPad|iPod/i.test(ua),bs=[].slice.call(document.querySelectorAll("a[data-entrar]")),b=bs.shift();if(!b)return;
+var COPIAR="Copiar o link do grupo",nav=ios?"Safari":"Chrome",como=document.createElement("div"),copia=document.createElement("button"),segurou=false;
+function evento(n){try{window.clarity&&clarity("event",n)}catch(e){}}
+como.className="tk-como";como.setAttribute("role","status");copia.type="button";copia.textContent=COPIAR;
+bs.forEach(function(x){x.removeAttribute("data-entrar");x.href="#hero-title"});
+b.removeAttribute("data-entrar");
+if(ios){b.href=L;b.textContent="Segure o dedo aqui para entrar";copia.className="tk-copia";
+como.innerHTML="Segure por <b>2 segundos</b> e escolha <b>Abrir</b> no menu.";
+b.addEventListener("click",function(e){e.preventDefault();como.innerHTML="Não toque: <b>segure o dedo</b> no botão até o menu aparecer."});
+b.addEventListener("touchstart",function(){segurou=true},{passive:true});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&segurou){segurou=false;evento("tiktok_segurou")}});
+b.parentNode.insertBefore(como,b.nextSibling);como.parentNode.insertBefore(copia,como.nextSibling)}
+else{copia.className=b.className;como.innerHTML="Copie e cole no seu navegador para entrar no grupo.";b.parentNode.replaceChild(copia,b);copia.parentNode.insertBefore(como,copia.nextSibling)}
+function antigo(){var t=document.createElement("textarea");t.value=L;t.readOnly=true;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();t.setSelectionRange(0,L.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}
+copia.addEventListener("click",function(){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(L).then(function(){return true},antigo):Promise.resolve(antigo())).then(function(ok){
+if(ok){copia.textContent="Link copiado";como.innerHTML="<b>Agora falta pouco:</b><ol><li>Abra o "+nav+"</li><li>Cole o link na barra de endereço</li><li>Entre no grupo</li></ol>";evento("tiktok_copiou");setTimeout(function(){copia.textContent=COPIAR},4000)}
+else{como.innerHTML="Não deu para copiar sozinho. Copie este link e abra no "+nav+":<span class='tk-link'>"+L+"</span>"}})});
+})();
+</script>`;
+}
+
 for (const p of PAGINAS) {
   if (p.pasta === "." && !comBio) continue;
   const url = `https://centraldevoos.com/${p.caminho}/`;
   let html = modelo
     .replaceAll("{{URL}}", url)
     .replaceAll("{{SENDFLOW}}", SENDFLOW)
-    .replace("</body>", `${script(p.canal, SPLIT_LIGADO ? p.tintim : null)}\n</body>`);
+    .replace("</body>", `${p.canal === "tiktok" ? dentroDoTikTok() + "\n" : ""}${script(p.canal, SPLIT_LIGADO ? p.tintim : null)}\n</body>`);
   // Fora da /grupo, imagens e logo vêm da /grupo (um arquivo só para todas).
   if (p.pasta !== ".") {
     html = html.replaceAll('"assets/images/', '"/grupo/assets/images/').replaceAll('"logo-cdv.png"', '"/grupo/logo-cdv.png"');
